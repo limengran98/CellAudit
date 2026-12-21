@@ -1,0 +1,28 @@
+\begin{table}[!htbp]\centering\small
+\caption{\Ltxt{Retraining with four input subsets. Each column gives the mean across five paired seeds for a multilayer perceptron with control profiles \(c\), dose \(a\) and compound identity \(p\) as indicated.}{四种输入子集的重训练比较。各列为使用相应输入的多层感知机 在五个五次配对训练的均值。\(c\)、\(a\)、\(p\) 分别表示对照细胞特征、剂量和化合物种类。}}
+\label{tab:subsets}
+\begin{tabular}{ll lrrrr}\toprule
+\Ltxt{Dataset}{数据集}&\Ltxt{Fold}{折}&\Ltxt{Metric}{指标}&\(c\)&\(c,a\)&\(c,p\)&\(c,p,a\)\\\midrule
+LINCS&4&Global PCC &0.1702&0.1912&0.1636&0.1643\\
+&&MSE &0.731582&0.725847&0.733309&0.733138\\
+LINCS&5&Global PCC &0.1721&0.1917&0.1631&0.1638\\
+&&MSE &0.590465&0.586218&0.593010&0.592862\\
+LKCP&4&Global PCC &0.1855&0.1856&0.2031&0.2081\\
+&&MSE &2.849319&2.850595&2.998213&3.020705\\
+LKCP&5&Global PCC &0.2050&0.2056&0.2525&0.2420\\
+&&MSE &4.550455&4.548941&4.510473&4.536487\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!htbp]\centering\small
+\caption{\Ltxt{Paired changes after retraining. Dose compares \((c,a)\) with \(c\). Adding the fingerprint compares \((c,p,a)\) with \((c,a)\). Entries give means and 95\% intervals across paired seeds. A positive change in Global PCC or a negative change in MSE favors the added input. Differences use unrounded scores.}{重训练后的配对差值。剂量比较 \((c,a)\) 与 \(c\)，指纹比较 \((c,p,a)\) 与 \((c,a)\)，均以前者减后者。表中列出五次配对训练的均值和 95\% 区间。Global PCC 增加或 MSE 减少表示加入该输入后改善。差值用未舍入的分数计算。}}
+\label{tab:paired}
+\begin{tabular}{lllcc}\toprule
+\Ltxt{Dataset}{数据集}&\Ltxt{Fold}{折}&\Ltxt{Added}{加入项}&\(\Delta\) Global PCC & \(10^3\,\Delta\mathrm{MSE}\)\\\midrule
+LINCS&4&$a$&\range{0.02095}{0.02026}{0.02164}&\range{-5.73}{-5.95}{-5.52}\\
+LINCS&4&$p$&\range{-0.02687}{-0.02779}{-0.02595}&\range{7.29}{7.05}{7.54}\\
+LINCS&5&$a$&\range{0.01954}{0.01899}{0.02009}&\range{-4.25}{-4.33}{-4.16}\\
+LINCS&5&$p$&\range{-0.02790}{-0.02887}{-0.02693}&\range{6.64}{6.35}{6.93}\\
+LKCP&4&$a$&\range{0.00004}{-0.00050}{0.00057}&\range{1.28}{-1.88}{4.44}\\
+LKCP&4&$p$&\range{0.02256}{-0.00440}{0.04952}&\range{170}{-70}{410}\\
+LKCP&5&$a$&\range{0.00061}{0.00016}{0.00107}&\range{-1.51}{-2.53}{-0.49}\\
+LKCP&5&$p$&\range{0.03637}{0.00366}{0.06908}&\range{-12.5}{-101.7}{76.8}\\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CellDFR develops cellular response models, tests how biological inputs contribute to predictions, and evaluates corrections with the same input replacements.">
+  <title>CellDFR · Discover, Falsify, Revise</title>
+  <style>
+    :root {
+      --ink: #113e3b;
+      --copy: #385c59;
+      --teal: #006e62;
+      --line: #ccddd7;
+      --paper: #fafbf7;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.58 system-ui, sans-serif;
+    }
+    a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .24em }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible, button:focus-visible, .toggle:focus-visible + label {
+      outline: 3px solid #a95425;
+      outline-offset: 4px;
+    }
+    svg { display: block }
+    h1, h2, h3, p, figure, pre { margin: 0 }
+    p { color: var(--copy) }
+    h1, h2 { font: 400 clamp(36px, 4.1vw, 56px)/1.09 var(--serif); letter-spacing: -.035em }
+    h3 { font-size: 1.12rem; line-height: 1.35 }
+    .wrap { width: min(1160px, 90%); margin-inline: auto }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+    header { border-bottom: 1px solid var(--line) }
+    header .wrap { min-height: 78px }
+    .wordmark { display: flex; align-items: center; gap: .54rem; font-weight: 750; color: var(--ink); text-decoration: none; font-size: 1.38rem; letter-spacing: -.045em }
+    nav { display: flex; align-items: center; gap: clamp(1rem, 2.9vw, 2.5rem); font-size: .92rem; font-weight: 550 }
+    nav a { text-decoration: none; color: var(--ink) }
+    nav a:hover { text-decoration: underline }
+    nav a:last-child { color: var(--teal) }
+    .kicker { font: 600 .75rem/1.5 var(--mono); letter-spacing: .095em; text-transform: uppercase; color: var(--teal) }
+    .hero, .demo { display: grid; grid-template-columns: .96fr 1.04fr; gap: 6%; align-items: center }
+    .hero { padding-block: clamp(50px, 6.5vw, 94px) }
+    h1 { font-size: clamp(73px, 8.2vw, 113px); margin-block: .65rem 0; line-height: 1 }
+    .phrase { font: italic clamp(25px, 2.8vw, 38px)/1.28 var(--serif); color: var(--teal); margin-top: .3rem }
+    .intro { max-width: 33em; margin-top: 1.35rem; font-size: clamp(17px, 1.42vw, 20px); line-height: 1.58 }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.85rem; font-size: .97rem; font-weight: 600 }
+    .button { display: inline-flex; align-items: center; gap: 1.2em; padding: .84em 1.2em; background: var(--ink); color: white; border-radius: .4rem; text-decoration: none }
+    .button:hover { background: var(--teal) }
+    .assay { min-width: 0; background: #e9f2ed; border: 1px solid #c8dcd2; border-radius: 1rem; padding: clamp(18px, 2.15vw, 30px) }
+    .assay h2 { font: 650 clamp(20px, 1.7vw, 25px)/1.32 system-ui, sans-serif; letter-spacing: -.025em; margin: .4rem 0 1.05rem }
+    .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
+    .visually-hidden, .toggle { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    .switches label { border: 1px solid #a5c7bc; display: grid; place-items: center; text-align: center; cursor: pointer; font-weight: 600; font-size: clamp(13px, 1.1vw, 15px); padding: .58em .25em; line-height: 1.4 }
+    .switches label:first-of-type { border-radius: .48rem 0 0 .48rem }
+    .switches label:last-of-type { border-radius: 0 .48rem .48rem 0 }
+    .toggle:checked + label { background: var(--ink); border-color: var(--ink); color: white }
+    .diagram, .result { grid-column: 1 / -1 }
+    .diagram { width: 100%; height: auto; margin: .9rem 0 .55rem; font: 600 14px system-ui,sans-serif; fill: var(--copy) }
+    .result { border-top: 1px solid #c1d7cc; padding-top: .9rem }
+    .result strong { display: block; font-size: 1.06rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums }
+    .result p, figcaption { font-size: .9rem; line-height: 1.5 }
+    figcaption { margin-top: .8rem; color: #45625c; font-size: .8rem }
+    #original:checked ~ * .after, #corrected:checked ~ * .before { display: none }
+    section { padding-block: clamp(40px, 5vw, 70px); border-top: 1px solid var(--line) }
+    section > h2, .demo h2 { margin-top: .55rem }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-top: 2.3rem }
+    .steps article { border-top: 3px solid var(--accent); padding: 1.2rem 0 0 }
+    .steps h3 { color: var(--accent); font: 400 2rem/1.1 var(--serif); letter-spacing: -.03em }
+    .steps h3 span { font: 500 .85rem var(--mono); margin-right: .85rem; vertical-align: .28em }
+    .steps p { font-size: 1rem; margin-top: .8rem }
+    .steps strong { color: var(--ink) }
+    .task { display: grid; grid-template-columns: 1.05fr 2fr .89fr; gap: 5%; align-items: baseline; padding: 1.3rem 0; border-top: 1px solid var(--line); font-size: 1rem }
+    .task a { justify-self: end; font-weight: 550 }
+    .task:first-of-type { margin-top: 2.1rem }
+    .demo { align-items: start }
+    .demo > * { min-width: 0 }
+    .demo p { font-size: 1rem; margin-top: 1rem }
+    .demo code { font: .92em/1.7 var(--mono); overflow-wrap: anywhere }
+    .terminal { border-radius: .7rem; padding: 1.25rem 1.45rem; background: #123d39; color: #f2faf3 }
+    .terminal .between { padding-bottom: .85rem; margin-bottom: .85rem; border-bottom: 1px solid #41716a }
+    .terminal .kicker { color: #a1e3d0 }
+    .terminal pre { font-size: clamp(13px, 1.1vw, 15px); white-space: pre-wrap; overflow-wrap: anywhere }
+    .terminal pre code { font-size: 1em }
+    button { font: 600 .8rem/1.5 system-ui, sans-serif; padding: .2rem .65rem; border: 1px solid #749e96; border-radius: .3rem; color: inherit; background: transparent; cursor: pointer }
+    button:hover { background: #245e56 }
+    footer { padding-block: 1.7rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--copy) }
+    footer .between { flex-wrap: wrap }
+    @media(max-width: 920px) {
+      .wrap { width: min(680px, 89%) }
+      .hero, .demo { grid-template-columns: 1fr; gap: 2rem }
+      .intro { max-width: 100%; font-size: 18px }
+      .assay { padding: clamp(17px, 4vw, 30px) }
+      .steps { grid-template-columns: 1fr; gap: 1.8rem }
+      .steps article { padding: 0 0 0 1rem; border-top: none; border-left: 3px solid var(--accent) }
+      .steps p { margin-top: .5rem }
+      .task { grid-template-columns: 1fr auto; gap: .4rem 1.2rem }
+      .task p { grid-column: 1 / -1; grid-row: 2 }
+      .terminal pre { font-size: 15px }
+    }
+    @media(max-width: 600px) {
+      header .wrap { min-height: 65px }
+      nav a:nth-child(-n+2) { display: none }
+      .wordmark { font-size: 1.2rem }
+      .wordmark svg { width: 30px }
+      .hero { padding-top: 2.2rem }
+      .actions { gap: 1rem; font-size: .9rem }
+      .task { grid-template-columns: 1fr; gap: .55rem }
+      .task a { justify-self: start }
+      .terminal { padding: 1rem }
+      .terminal pre { font-size: 13px }
+      .diagram { font-size: 17px }
+      .assay h2 { font-size: 1.2rem }
+      .result strong { font-size: 1rem }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap between">
+      <a class="wordmark" href="#home">
+        <svg width="35" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M31 11a15 15 0 1 0 0 14" stroke="#006e62" stroke-width="3.5"/>
+          <path d="M12 13l8 10 11-6" stroke="#113e3b" stroke-width="2.5"/>
+          <circle cx="12" cy="13" r="4" fill="#006e62"/><circle cx="20" cy="23" r="4" fill="#113e3b"/><circle cx="31" cy="17" r="4" fill="#bd623c"/>
+        </svg>CellDFR
+      </a>
+      <nav aria-label="Main">
+        <a href="#method">Method</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#demo">Demo</a>
+        <a href="https://github.com/limengran98/CellDFR">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="home" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Cellular response prediction</p>
+        <h1>CellDFR</h1>
+        <p class="phrase">Discover, Falsify, Revise</p>
+        <p class="intro">When an AI agent improves a prediction, did it use the biological information it claimed to use? CellDFR tests the agent’s explanation by changing one input at a time and comparing predictions with the same measured response.</p>
+        <div class="actions">
+          <a class="button" href="#demo">Run the CPU demo <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/limengran98/CellDFR/blob/main/README.zh-CN.md" lang="zh-CN">中文说明</a>
+        </div>
+      </div>
+      <figure class="assay" aria-labelledby="example-title">
+        <p class="kicker">Model walkthrough · BBBC047</p>
+        <h2 id="example-title">Does the right compound improve accuracy?</h2>
+        <div class="switches" role="radiogroup" aria-label="Model version">
+          <input class="toggle" type="radio" name="model" id="original" checked>
+          <label for="original">Before correction</label>
+          <input class="toggle" type="radio" name="model" id="corrected">
+          <label for="corrected">After correction</label>
+          <svg class="diagram" viewBox="0 0 460 175" aria-hidden="true">
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0 0L6 3L0 6Z" fill="#517c73"/>
+              </marker>
+              <g id="cell" stroke="#35786d" stroke-width="2.3">
+                <path d="M-34 0C-34-19-15-26 1-24S37-16 34 2S12 26-6 24S-35 13-34 0Z" fill="#bce5d6"/>
+                <ellipse cx="-3" cy="-1" rx="12" ry="10" fill="#32766c"/>
+                <path d="M-23-7l4-4M17 5l5-6M-20 9l4 2M9-16l6 2" fill="none" stroke-linecap="round"/>
+              </g>
+              <g id="network" stroke="#2f6187" stroke-width="1.85" fill="#eef6fc">
+                <path d="M-28-13L0 16L28 0L0-16L-28 13M-28-13L0-16M-28 13L0 16" fill="none"/>
+                <circle cx="-28" cy="-13" r="5.5"/><circle cx="-28" cy="13" r="5.5"/>
+                <circle cy="-16" r="5.5"/><circle cy="16" r="5.5"/><circle cx="28" r="6"/>
+              </g>
+            </defs>
+            <g text-anchor="middle">
+              <text x="62" y="17">Fingerprint</text><text x="226" y="17">Fixed model</text><text x="392" y="17">Prediction</text>
+              <text x="11" y="66" fill="#006e62">A</text><text x="11" y="148" fill="#9d472b">B</text>
+            </g>
+            <g stroke="#006e62" stroke-width="3" fill="#bce5d6" transform="translate(59 60)">
+              <path d="M-30 0L-18-17H2L14 0L2 17H-18ZM14 0L29-12" fill="none"/>
+              <circle cx="-30" r="5"/><circle cx="-18" cy="-17" r="5"/><circle cx="2" cy="-17" r="5"/><circle cx="14" r="5"/><circle cx="2" cy="17" r="5"/><circle cx="-18" cy="17" r="5"/><circle cx="29" cy="-12" r="5"/>
+            </g>
+            <g stroke="#ac5030" stroke-width="3" fill="#f6d2b9" transform="translate(59 142)">
+              <path d="M-30 5L-12-8L8 7L30-7M8 7L10 22M-12-8L-3-22" fill="none"/>
+              <circle cx="-30" cy="5" r="5"/><circle cx="-12" cy="-8" r="5"/><circle cx="8" cy="7" r="5"/><circle cx="30" cy="-7" r="5"/><circle cx="10" cy="22" r="5"/><circle cx="-3" cy="-22" r="5"/>
+            </g>
+            <g stroke="#517c73" stroke-width="2" marker-end="url(#arrow)">
+              <path d="M106 60H164"/><path d="M106 142H164"/><path d="M288 60H342"/><path d="M288 142H342"/>
+            </g>
+            <rect x="175" y="30" width="102" height="141" rx="13" fill="#dae9f3" stroke="#7ba1b9"/>
+            <use href="#network" x="226" y="60"/><use href="#network" x="226" y="142"/>
+            <path d="M187 101H265" stroke="#7ba1b9" stroke-dasharray="3 4"/>
+            <g class="after" fill="#b05430" font-size="18" text-anchor="middle">
+              <circle cx="269" cy="36" r="11" fill="#ffe0c8"/><text x="269" y="42">+</text>
+              <circle cx="269" cy="118" r="11" fill="#ffe0c8"/><text x="269" y="124">+</text>
+            </g>
+            <use href="#cell" x="392" y="60"/>
+            <g class="before">
+              <text x="392" y="109" text-anchor="middle" font-size="25">=</text>
+              <use href="#cell" x="392" y="142"/>
+            </g>
+            <g class="after">
+              <text x="392" y="109" text-anchor="middle" font-size="25">?</text>
+              <g transform="translate(392 142)" stroke="#ad5738" stroke-width="2.3">
+                <path d="M-37-7C-31-27 5-20 25-13S45 16 23 21S-43 14-37-7Z" fill="#f8d7c2"/>
+                <ellipse cx="9" cy="2" rx="13" ry="8" fill="#b86647"/>
+                <path d="M-24-6l6-2M-13 6l3 4M27 4l4 3" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <div class="before">
+              <strong>The compound query has no effect.</strong>
+              <p>Each attention head has one key. Its weight is always one, so changing the fingerprint cannot affect the output through that head.</p>
+            </div>
+            <div class="after">
+              <strong>Does the correction use the fingerprint?</strong>
+              <p>A residual correction can make predictions sensitive to structure. Compare errors with the correct and swapped fingerprints to test whether this helps.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>Schematic example. Hold dose and cell background fixed. Use the same matched samples and fingerprint swaps before and after correction.</figcaption>
+      </figure>
+    </div>
+    <section id="method">
+      <p class="kicker">Method</p>
+      <h2>From a design claim to a test</h2>
+      <div class="steps">
+        <article style="--accent:#245e8c">
+          <h3><span>01</span>Discover</h3>
+          <p><strong>CellScientist</strong> proposes and trains candidate models. It uses execution errors and validation scores to revise the code and select a predictor.</p>
+        </article>
+        <article style="--accent:#006e62">
+          <h3><span>02</span>Falsify</h3>
+          <p><strong>CellAudit</strong> checks whether an input can affect the output. It then replaces the input in the fitted model and measures whether the correct input improves accuracy.</p>
+        </article>
+        <article style="--accent:#9d472b">
+          <h3><span>03</span>Revise</h3>
+          <p><strong>CellScientist</strong> can fit a correction to training residuals. <strong>CellAudit</strong> repeats the same replacements on both versions to measure what the correction added.</p>
+        </article>
+      </div>
+    </section>
+    <section id="tasks">
+      <p class="kicker">Five prediction tasks</p>
+      <h2>What you can examine</h2>
+      <div class="task">
+        <h3>BBBC047</h3>
+        <p>Inspect the single-key attention model from a chemical screen and compare its predictions before and after correction using your own copy of the profiles.</p>
+        <a href="https://github.com/limengran98/CellDFR/blob/main/programs/bbbc047/predictor.py">Model source ↗</a>
+      </div>
+      <div class="task">
+        <h3>BBBC036</h3>
+        <p>Measure how correction changes the contribution of molecular structure in the bioactive subset of BBBC047.</p>
+        <a href="https://github.com/limengran98/CellDFR/blob/main/docs/WORKFLOW.md">Training guide ↗</a>
+      </div>
+      <div class="task">
+        <h3>LINCS–Pilot1 &amp; LKCP</h3>
+        <p>Use archived scores from two chemical perturbation tasks to check how consistently dose and molecular structure helped across fitted models.</p>
+        <a href="https://github.com/limengran98/CellDFR/blob/main/revision/README.md">Score analysis ↗</a>
+      </div>
+      <div class="task">
+        <h3>Norman CRISPRa</h3>
+        <p>Compare four agents’ selected networks when both the gene pair and its corresponding single-gene responses are replaced together.</p>
+        <a href="https://github.com/limengran98/CellDFR/blob/main/revision/README.md">Genetic results ↗</a>
+      </div>
+    </section>
+    <section class="demo" id="demo">
+      <div>
+        <p class="kicker">Quick start</p>
+        <h2>Run a paired audit</h2>
+        <p>Use Python 3.10 or later in a fresh virtual environment. The CPU demo creates synthetic data and runs without a model service or experimental files.</p>
+        <p>Open <code>outputs/demo/summary.json</code> and compare the two <code>compound_mse_increase</code> values in <code>paired_audit</code>. A positive value means the correct input reduced error on matched samples.</p>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="between">
+            <span class="kicker">Terminal</span>
+            <button id="copy" type="button" aria-live="polite" hidden>Copy commands</button>
+          </div>
+          <pre><code id="commands">git clone https://github.com/limengran98/CellDFR.git
+cd CellDFR
+python -m pip install -e .
+python -m celldfr demo --output outputs/demo</code></pre>
+        </div>
+        <p><a href="https://github.com/limengran98/CellDFR/blob/main/docs/DATA.md">Data requirements</a> &nbsp;·&nbsp;
+          <a href="https://github.com/limengran98/CellDFR/blob/main/docs/METHOD_CONTRACT.md">Audit rules</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap between">
+      <span>CellDFR &nbsp; / &nbsp; Discover, Falsify, Revise</span>
+      <a href="https://github.com/limengran98/CellDFR/blob/main/LICENSE">MIT License</a>
+    </div>
+  </footer>
+  <script>
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const copy = document.getElementById('copy');
+      const commands = document.getElementById('commands');
+      let reset;
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(commands.textContent);
+          copy.textContent = 'Copied';
+        } catch {
+          copy.textContent = 'Select the commands to copy';
+        }
+        reset = setTimeout(() => { copy.textContent = 'Copy commands'; }, 2400);
+      });
+    }
+  </script>
+</body>
+</html>

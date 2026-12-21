@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "celldfr"
+version = "1.1.0"
+description = "CellDFR: discover cellular response models, test input-use claims, and revise predictions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "h5py>=3.8",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "rdkit>=2023.9",
+  "torch>=2.1"
+]
+
+[project.urls]
+Repository = "https://github.com/limengran98/CellDFR"
+Homepage = "https://limengran98.github.io/CellDFR/"
+Issues = "https://github.com/limengran98/CellDFR/issues"
+
+[project.scripts]
+celldfr = "celldfr.cli:main"
+cellscientist = "cellscientist.cli:main"
+cellaudit = "cellaudit.cli:main"
+cytowright = "cellscientist.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["celldfr*", "cellscientist*", "cellaudit*", "cytowright*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

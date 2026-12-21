@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1140" height="360" viewBox="0 0 1140 360" role="img" aria-labelledby="title desc">
+  <title id="title">CellDFR · Discover, Falsify, Revise</title>
+  <desc id="desc">CellScientist selects a model using execution and validation feedback. CellAudit checks whether the proposed input affects predictions and improves accuracy. CellScientist can fit a residual correction. CellAudit repeats the same input replacements to compare the models.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#456863"/>
+    </marker>
+    <g id="model" stroke="#265e8a" stroke-width="2.4" stroke-linejoin="round" fill="#eff6fb">
+      <path d="M-32-19L0 19L33 0L0-19L-32 19M-32-19L0-19M-32 19L0 19" fill="none"/>
+      <circle cx="-32" cy="-19" r="6"/><circle cx="-32" cy="19" r="6"/>
+      <circle cy="-19" r="6"/><circle cy="19" r="6"/><circle cx="33" r="7" fill="#abcde5"/>
+    </g>
+    <g id="code">
+      <rect x="-30" y="-22" width="60" height="44" rx="5" fill="#fff" stroke="#265e8a" stroke-width="2"/>
+      <path d="M-20-10h24M-13 0h31M-13 10H3" fill="none" stroke="#265e8a" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="inputA" fill="#c2e6d9" stroke="#006e62" stroke-width="2.5">
+      <path d="M-21 2L-11-13H7L14 4L0 14L-21 2M14 4L27-8" fill="none"/>
+      <circle cx="-21" cy="2" r="4"/><circle cx="-11" cy="-13" r="4"/><circle cx="7" cy="-13" r="4"/>
+      <circle cx="14" cy="4" r="4"/><circle cy="14" r="4"/><circle cx="27" cy="-8" r="4"/>
+    </g>
+    <g id="inputB" fill="#f5d2ba" stroke="#a74d29" stroke-width="2.5">
+      <path d="M-21 4L-8-7L8 5L27-6M8 5V17M-8-7V-17" fill="none"/>
+      <circle cx="-21" cy="4" r="4"/><circle cx="-8" cy="-7" r="4"/><circle cx="8" cy="5" r="4"/>
+      <circle cx="27" cy="-6" r="4"/><circle cx="8" cy="17" r="4"/><circle cx="-8" cy="-17" r="4"/>
+    </g>
+  </defs>
+  <rect width="1140" height="360" rx="15" fill="#f9fbf8"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#113e3b">
+    <text x="26" y="39" font-weight="700" font-size="28">CellDFR</text>
+    <text x="1114" y="37" text-anchor="end" font-size="19" fill="#385c59">Testing how biological inputs contribute to prediction</text>
+    <g transform="translate(24 61)">
+      <rect width="342" height="224" rx="13" fill="#e6f0f8"/>
+      <text x="20" y="36" font-weight="700" font-size="25" fill="#245e8c">Discover</text>
+      <text x="322" y="35" font-size="17" text-anchor="end" fill="#245e8c">CellScientist</text>
+      <use xlink:href="#code" x="83" y="101"/>
+      <use xlink:href="#model" x="253" y="101"/>
+      <g stroke="#456863" fill="none" stroke-width="2" marker-end="url(#tip)">
+        <path d="M122 90H203"/>
+        <path d="M204 112H123"/>
+      </g>
+      <g fill="#385c59" font-size="14" text-anchor="middle">
+        <text x="163" y="80">Train</text><text x="163" y="134">Feedback</text>
+      </g>
+      <g font-size="17.5">
+        <text x="20" y="173">Refine candidates using feedback.</text>
+        <text x="20" y="198">Select a model on validation data.</text>
+      </g>
+    </g>
+    <g transform="translate(399 61)">
+      <rect width="342" height="224" rx="13" fill="#e2f2e9"/>
+      <text x="20" y="36" font-weight="700" font-size="25" fill="#006e62">Falsify</text>
+      <text x="322" y="35" font-size="17" text-anchor="end" fill="#006e62">CellAudit</text>
+      <use xlink:href="#inputA" x="54" y="75"/>
+      <use xlink:href="#inputB" x="54" y="125"/>
+      <use xlink:href="#model" x="165" y="100"/>
+      <g stroke="#456863" fill="none" stroke-width="2" marker-end="url(#tip)">
+        <path d="M88 75H114"/><path d="M88 125H114"/><path d="M214 100H239"/>
+      </g>
+      <circle cx="273" cy="100" r="25" fill="#fff" stroke="#006e62" stroke-width="2.5"/>
+      <text x="273" y="110" font-weight="700" font-size="29" text-anchor="middle" fill="#006e62">?</text>
+      <g font-size="17.5">
+        <text x="20" y="173">Trace the input. Replace it and test</text>
+        <text x="20" y="198">whether the correct input helps.</text>
+      </g>
+    </g>
+    <g transform="translate(774 61)">
+      <rect width="342" height="224" rx="13" fill="#f8ece0"/>
+      <text x="20" y="36" font-weight="700" font-size="25" fill="#924425">Revise</text>
+      <text x="322" y="35" font-size="17" text-anchor="end" fill="#924425">CellScientist</text>
+      <g fill="#fff" stroke-width="2">
+        <rect x="25" y="59" width="115" height="33" rx="6" stroke="#265e8a"/>
+        <rect x="25" y="111" width="115" height="33" rx="6" stroke="#a74d29"/>
+        <circle cx="190" cy="101" r="17" stroke="#a74d29"/>
+        <rect x="244" y="84" width="76" height="35" rx="6" stroke="#006e62"/>
+      </g>
+      <g text-anchor="middle" font-size="15.5">
+        <text x="82" y="81">Prediction</text><text x="82" y="133">Correction</text>
+        <text x="190" y="109" font-size="24" fill="#924425">+</text><text x="282" y="107">Revised</text>
+      </g>
+      <g stroke="#456863" fill="none" stroke-width="2" marker-end="url(#tip)">
+        <path d="M141 76H157L172 91"/><path d="M141 127H157L172 111"/><path d="M209 101H238"/>
+      </g>
+      <g font-size="17.5">
+        <text x="20" y="173">Fit a correction to training residuals</text>
+        <text x="20" y="198">and evaluate it on validation data.</text>
+      </g>
+    </g>
+    <g fill="none" stroke="#456863" stroke-width="2.3" marker-end="url(#tip)">
+      <path d="M371 173H393"/><path d="M746 173H768"/>
+    </g>
+    <path d="M24 305H1116" stroke="#bed2c9"/>
+    <text x="570" y="338" text-anchor="middle" font-size="18">
+      <tspan font-weight="700" fill="#006e62">CellAudit</tspan> compares both models on the same samples with the same replacements.
+    </text>
+  </g>
+</svg>

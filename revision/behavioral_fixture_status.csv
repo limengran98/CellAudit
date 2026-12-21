@@ -1,0 +1,5 @@
+fixture,chemical_status,control_status,interaction_status
+null,behaviorally_unsupported,behaviorally_unsupported,behaviorally_unsupported
+control,behaviorally_unsupported,claim_supported,behaviorally_unsupported
+chemical,claim_supported,behaviorally_unsupported,behaviorally_unsupported
+interaction,claim_supported,claim_supported,claim_supported

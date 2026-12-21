@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\Ltxt{Examples with known answers. The first five rows test whether CellAudit can trace an input in the code. The last four test whether it can identify which inputs improve predictions.}{已知计算过程和输入作用的示例及 CellAudit 的审计结果。前五行检验能否在代码中追踪输入，后四行检验能否识别有助于预测的输入。}}
+\label{tab:fixtures}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}
+\toprule
+\Ltxt{Example}{示例} & \Ltxt{Recorded outcome}{记录的结果}\\
+\midrule
+\Ltxt{Direct input A}{输入 A 的直接路径} & \Ltxt{Implemented}{已实现}\\
+\Ltxt{Direct input B}{输入 B 的直接路径} & \Ltxt{Implemented}{已实现}\\
+\Ltxt{Joint input path}{两项输入的联合路径} & \Ltxt{Implemented}{已实现}\\
+\Ltxt{Cited symbol absent}{指定的函数或变量不存在} & \Ltxt{The named code is absent}{实现与声明矛盾}\\
+\Ltxt{Dynamic function}{动态函数} & \Ltxt{Unresolved}{无法判断}\\
+\midrule
+\Ltxt{Null}{零效应} & \Ltxt{Neither input nor their interaction supported}{两项输入及其交互均不受支持}\\
+\Ltxt{Only A helps}{仅 A 有用} & \Ltxt{Input A supported}{支持输入 A}\\
+\Ltxt{Only B helps}{仅 B 有用} & \Ltxt{Input B supported}{支持输入 B}\\
+\Ltxt{Interaction present}{存在交互作用} & \Ltxt{Both inputs and their interaction supported}{支持两项输入及其交互}\\
+\bottomrule
+\end{tabularx}
+\end{table}

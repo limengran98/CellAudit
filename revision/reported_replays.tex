@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\Ltxt{Replacements restricted to observed conditions. Counts show eligible samples out of all samples and the number of groups they represent. We resample groups while keeping models and replacement options fixed. Both columns of estimates give means and 95\% intervals multiplied by \(10^3\). Positive values indicate worse predictions after replacement.}{仅在已观测条件内替换。表中列出符合条件的样本数与总数，以及这些样本所属的组数。固定模型和可选替代值后，按组重抽样。最后两列为均值及 95\% 区间，均乘以 \(10^3\)。正值表示替换后预测变差。}}
+\label{tab:replays}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lclrrll@{}}
+\toprule
+\Ltxt{Dataset}{数据集} & \Ltxt{Fold}{折} & \Ltxt{Input}{输入} & \Ltxt{Samples}{样本数} &
+\Ltxt{Groups}{分组} & \Ltxt{PCC drop}{PCC 降幅} & \Ltxt{Loss increase}{损失增量}\\
+\midrule
+LINCS & 4 & \Ltxt{Compound}{种类} & 843/847 & 219 & \range{19.96}{12.76}{28.63} & \range{5.95}{3.71}{8.80} \\
+      &   & \Ltxt{Dose}{剂量}     & 847/847 & 221 & \range{50.96}{44.19}{57.78} & \range{15.2}{12.8}{17.7} \\
+      & 5 & \Ltxt{Compound}{种类} & 864/868 & 235 & \range{14.46}{8.16}{21.13} & \range{3.83}{2.22}{5.64} \\
+      &   & \Ltxt{Dose}{剂量}     & 867/868 & 236 & \range{48.53}{41.58}{55.86} & \range{12.8}{10.8}{15.0} \\
+\addlinespace
+LKCP  & 4 & \Ltxt{Compound}{种类} & 351/405 & 13 & \range{0.43}{-1.49}{2.39} & \range{1.19}{-4.18}{6.24} \\
+      &   & \Ltxt{Dose}{剂量}     & 405/405 & 15 & \range{24.07}{11.54}{43.69} & \range{66.1}{31.4}{114.1} \\
+      & 5 & \Ltxt{Compound}{种类} & 324/432 & 12 & \range{3.21}{-0.49}{7.28} & \range{11.9}{-4.0}{32.7} \\
+      &   & \Ltxt{Dose}{剂量}     & 432/432 & 16 & \range{35.37}{21.24}{49.06} & \range{121}{50}{214} \\
+\bottomrule
+\end{tabular}
+\end{table}
